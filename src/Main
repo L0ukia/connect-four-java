@@ -1,0 +1,79 @@
+
+import java.util.Scanner;
+
+public class main {
+
+	public static void main(String[] args) {
+		
+		int score=1;
+		
+		String plA, plB;
+		char chipA,chipB;
+		int columns,rows;
+		
+		Scanner scanner = new Scanner(System.in);
+		
+		
+		
+		System.out.println("This is score"+score);
+		System.out.println("Please enter the name of the 1st player:");
+		plA=scanner.next();
+		System.out.println("Please enter the name of the 2nd player:");
+		plB=scanner.next();
+		
+		System.out.println(plA+ ", please select your chip:");
+		chipA= scanner.next().charAt(0);
+		
+		System.out.println(plB+ ", please select your chip:");
+		chipB= scanner.next().charAt(0);
+		
+		Game game = new Game();
+		
+		rows = game.checkRows(scanner);
+        columns = game.checkColumns(scanner);
+		
+        game.setDimensions(rows, columns);
+        game.initializeBoard();
+        
+        game.displayBoard();
+        String currentPlayer = plA;
+        char currentChip = chipA;
+        
+        while (true) {
+            game.displayBoard();
+            System.out.println(currentPlayer + ", your turn. Select column: ");
+            int column = scanner.nextInt() - 1;
+
+            if (!game.placeChip(column, currentChip)) {
+                System.out.println("Column full or invalid. Try another column.");
+                continue;
+            }
+            if (game.checkForWin(currentChip)) {
+                game.displayBoard();
+                System.out.println("GAME OVER. THE WINNER IS " + currentPlayer);
+                break;
+            }
+
+            if (game.isBoardFull()) {
+                game.displayBoard();
+                System.out.println("GAME OVER. WE HAVE A DRAW.");
+                break;
+            }
+
+            if (currentPlayer.equals(plA)) {
+                currentPlayer = plB; 
+                currentChip = chipB; 
+            } else {
+                currentPlayer = plA;
+                currentChip = chipA;
+            }
+        }
+
+        scanner.close();
+		
+	
+		
+		
+	}
+
+}
